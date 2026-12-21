@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src/server/generated/
+wrangler.edge.jsonc
+.wrangler/
+.DS_Store
+*.log
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*.tmp
+tmp/
