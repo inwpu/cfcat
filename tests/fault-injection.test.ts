@@ -1553,7 +1553,7 @@ test('Open-source hygiene: zero leaked credentials, real account/KV IDs, unrepla
   assert.deepEqual(violations, [], `Open-source hygiene violations found:\n${violations.join('\n')}`);
 });
 
-test('Showcase static quality: site/public HTML/CSS/JS has zero em-dashes, zero transition:all, and valid internal links', () => {
+test('Showcase static quality: site/public HTML/CSS/JS is monochrome, has zero em-dashes, zero transition:all, and valid internal links', () => {
   const siteDir = path.join(ROOT, 'site', 'public');
   const htmlPath = path.join(siteDir, 'index.html');
   const cssPath = path.join(siteDir, 'styles.css');
@@ -1569,13 +1569,17 @@ test('Showcase static quality: site/public HTML/CSS/JS has zero em-dashes, zero 
   const css = fs.readFileSync(cssPath, 'utf8');
   const js = fs.readFileSync(jsPath, 'utf8');
 
+  const forbiddenBlueRe = /(?:#0047ab|#003580|#0f172a|#1e3a8a|#1d4ed8|#2563eb|#3b82f6|#60a5fa|rgba?\(\s*0\s*,\s*71\s*,\s*171\b|rgba?\(\s*15\s*,\s*23\s*,\s*42\b)/i;
+
   for (const [name, content] of [
     ['site/public/index.html', html],
     ['site/public/styles.css', css],
     ['site/public/app.js', js],
   ] as const) {
-    assert.equal(content.includes('\u2014'), false, `${name} must contain ZERO em-dashes (—)`);
+    assert.equal(content.includes('\u2014'), false, `${name} must contain ZERO em-dashes`);
     assert.equal(content.includes(' \u2013 '), false, `${name} must contain ZERO spaced en-dashes`);
+    const blueHit = content.match(forbiddenBlueRe);
+    assert.equal(blueHit, null, `${name} must be strictly monochrome (found blue color "${blueHit?.[0]}")`);
   }
 
   assert.equal(/transition\s*:\s*all\b/i.test(css), false, 'site/public/styles.css must NOT use transition: all');

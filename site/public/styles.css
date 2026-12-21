@@ -1,31 +1,23 @@
 :root {
-  /* Architectural daylight palette */
-  --bg-paper: #F4F5F7;
+  /* Strict Monochrome Architectural Daylight Palette (zero blue anywhere) */
   --bg-surface: #FFFFFF;
-  --bg-recessed: #E9EDF2;
-  --ink-primary: #0F172A;
-  --ink-secondary: #475569;
-  --hairline: #D5DCE4;
-  --hairline-strong: #94A3B8;
-  --cobalt: #0047AB;
-  --cobalt-hover: #003580;
-  --cobalt-tint: #EBF2FC;
+  --bg-paper: #F6F6F7;
+  --bg-recessed: #EFEFF1;
+  --ink-primary: #111113;
+  --ink-hover: #27272A;
+  --ink-secondary: #52525B;
+  --ink-code: #18181B;
+  --hairline: #E2E2E6;
+  --hairline-strong: #D4D4D8;
+  --wire-idle: #A1A1AA;
 
-  /* Deep-ink architectural schematic surface */
-  --dark-surface: #0F172A;
-  --dark-panel: #162033;
-  --dark-hairline: #26354F;
-  --dark-ink: #F8FAFC;
-  --dark-muted: #94A3B8;
-  --dark-accent: #60A5FA;
-
-  /* Semantic state colors */
-  --ok: #0D7A50;
-  --ok-tint: #EAF6F0;
-  --warn: #B45309;
-  --warn-tint: #FEF5E7;
-  --err: #C81E1E;
-  --err-tint: #FDF0F0;
+  /* Muted semantic state colors strictly for interactive telemetry & status bars */
+  --ok: #15803D;
+  --ok-tint: #F0FDF4;
+  --warn: #A16207;
+  --warn-tint: #FEFCE8;
+  --err: #B91C1C;
+  --err-tint: #FEF2F2;
 
   /* Typography: strictly 2 font families */
   --font-sans: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
@@ -80,7 +72,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(244, 245, 247, 0.82);
+  background-color: rgba(246, 246, 247, 0.86);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
   transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
@@ -99,7 +91,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .brand-link {
@@ -126,7 +118,7 @@ a {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav-link {
@@ -204,7 +196,7 @@ a {
   background-color: var(--bg-surface);
   color: var(--ink-primary);
   font-weight: 600;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 0 rgba(17, 17, 19, 0.08);
 }
 
 /* ==========================================================================
@@ -214,8 +206,8 @@ a {
   position: relative;
   background-color: var(--bg-paper);
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 17, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 19, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
   padding: 26px 0 48px;
   border-bottom: 1px solid var(--hairline);
@@ -261,9 +253,9 @@ a {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  background-color: var(--cobalt);
+  background-color: var(--ink-primary);
   color: #FFFFFF;
-  border: 1px solid var(--cobalt);
+  border: 1px solid var(--ink-primary);
   border-radius: 2px;
   padding: 11px 24px;
   font-size: var(--fs-body);
@@ -276,8 +268,8 @@ a {
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background-color: var(--cobalt-hover);
-  border-color: var(--cobalt-hover);
+  background-color: var(--ink-hover);
+  border-color: var(--ink-hover);
 }
 
 .btn-primary:active {
@@ -298,18 +290,18 @@ a {
   gap: 16px;
   padding: 12px 18px;
   border-bottom: 1px solid var(--hairline);
-  background-color: #FAFBFD;
+  background-color: var(--bg-paper);
   flex-wrap: wrap;
 }
 
 .flow-stage-hint {
   margin: 0;
   font-size: var(--fs-meta);
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
 }
 
 .flow-stage[data-scenario="owner"] .flow-stage-hint {
-  color: var(--cobalt);
+  color: var(--ink-primary);
 }
 
 .flow-stage[data-scenario="kv"] .flow-stage-hint {
@@ -333,7 +325,7 @@ a {
 }
 
 .flow-svg .wire {
-  stroke: #CBD5E1;
+  stroke: var(--hairline-strong);
   transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
@@ -344,8 +336,8 @@ a {
 }
 
 .flow-svg .svg-node rect {
-  fill: #FAFBFD;
-  stroke: #CBD5E1;
+  fill: var(--bg-surface);
+  stroke: var(--hairline-strong);
   stroke-width: 1.25;
   transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out), stroke-width 200ms var(--ease-out);
 }
@@ -354,31 +346,31 @@ a {
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
-  fill: #0F172A;
+  fill: var(--ink-primary);
 }
 
 .flow-svg .svg-mono {
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 500;
-  fill: #475569;
+  fill: var(--ink-secondary);
 }
 
 .flow-svg .svg-sub {
   font-family: var(--font-sans);
   font-size: 14px;
-  fill: #475569;
+  fill: var(--ink-secondary);
 }
 
 .flow-svg .gate-divider {
-  stroke: #E2E8F0;
+  stroke: var(--hairline);
   stroke-width: 1;
 }
 
-/* Scenario 1: Owner Tunnel */
+/* Scenario 1: Owner Tunnel (Crisp Monochrome Ink) */
 .flow-stage[data-scenario="owner"] .signal-owner {
   opacity: 1;
-  stroke: var(--cobalt);
+  stroke: var(--ink-primary);
   animation: packet-flow 1.3s linear infinite;
 }
 
@@ -386,22 +378,22 @@ a {
 .flow-stage[data-scenario="owner"] .node-gates rect,
 .flow-stage[data-scenario="owner"] .node-runtime rect,
 .flow-stage[data-scenario="owner"] .node-outbound rect {
-  fill: #F7FAFF;
-  stroke: var(--cobalt);
+  fill: var(--bg-paper);
+  stroke: var(--ink-primary);
   stroke-width: 1.75;
 }
 
 .flow-stage[data-scenario="owner"] .node-gates .gate-text {
-  fill: var(--ok);
+  fill: var(--ink-primary);
 }
 
 .flow-stage[data-scenario="owner"] .node-local rect,
 .flow-stage[data-scenario="owner"] .node-kv rect,
 .flow-stage[data-scenario="owner"] .node-decoy rect {
-  opacity: 0.55;
+  opacity: 0.52;
 }
 
-/* Scenario 2: Zero-Redeploy KV */
+/* Scenario 2: Zero-Redeploy KV (Muted Forest Semantic) */
 .flow-stage[data-scenario="kv"] .signal-kv {
   opacity: 1;
   stroke: var(--ok);
@@ -420,10 +412,10 @@ a {
 .flow-stage[data-scenario="kv"] .node-gates rect,
 .flow-stage[data-scenario="kv"] .node-outbound rect,
 .flow-stage[data-scenario="kv"] .node-decoy rect {
-  opacity: 0.55;
+  opacity: 0.52;
 }
 
-/* Scenario 3: Blocked Abuse */
+/* Scenario 3: Blocked Abuse (Muted Crimson Threat State) */
 .flow-stage[data-scenario="abuse"] .signal-abuse {
   opacity: 1;
   stroke: var(--err);
@@ -464,7 +456,7 @@ a {
   gap: 12px 28px;
   padding: 12px 18px;
   border-top: 1px solid var(--hairline);
-  background-color: #FAFBFD;
+  background-color: var(--bg-paper);
 }
 
 .flow-readout-item {
@@ -487,8 +479,20 @@ a {
 }
 
 /* ==========================================================================
-   Shared Section Layout Rhythm (strict 3-size body scale)
+   Unified Alternating Daylight Sections (White #FFFFFF <-> Stone #F6F6F7)
    ========================================================================== */
+.surface-section {
+  background-color: var(--bg-surface);
+  padding: 80px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.paper-section {
+  background-color: var(--bg-paper);
+  padding: 80px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
 .section-inner {
   max-width: var(--container-max);
   margin: 0 auto;
@@ -496,7 +500,7 @@ a {
 }
 
 .section-head {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .section-title {
@@ -532,46 +536,29 @@ a {
 }
 
 /* ==========================================================================
-   Section 3: Deep-Ink Technical Blueprint (#0F172A)
+   Section 3: Monochrome Architectural Blueprint
    ========================================================================== */
-.dark-section {
-  background-color: var(--dark-surface);
-  color: var(--dark-ink);
-  padding: 84px 0;
-}
-
-.dark-title {
-  color: var(--dark-ink);
-}
-
-.dark-intro {
-  color: var(--dark-muted);
-}
-
 .blueprint-rows {
-  border-top: 1px solid var(--dark-hairline);
+  border-top: 1px solid var(--hairline);
 }
 
 .blueprint-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 32px 48px;
-  padding: 36px 0;
-  border-bottom: 1px solid var(--dark-hairline);
+  padding: 34px 0;
+  border-bottom: 1px solid var(--hairline);
   align-items: start;
 }
 
-.dark-row-title {
-  color: var(--dark-ink);
-}
-
-.dark-row-body {
-  color: var(--dark-muted);
+.blueprint-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .blueprint-spec {
-  background-color: var(--dark-panel);
-  border: 1px solid var(--dark-hairline);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline);
   border-radius: 2px;
   padding: 6px 18px;
 }
@@ -581,7 +568,7 @@ a {
   grid-template-columns: 140px minmax(0, 1fr);
   gap: 12px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--dark-hairline);
+  border-bottom: 1px solid var(--hairline);
   font-size: var(--fs-meta);
   align-items: baseline;
 }
@@ -591,24 +578,18 @@ a {
 }
 
 .spec-key {
-  color: var(--dark-accent);
+  color: var(--ink-primary);
   font-weight: 600;
 }
 
 .spec-val {
-  color: var(--dark-ink);
+  color: var(--ink-secondary);
   overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
    Section 4: Personal-Only Anti-Abuse Defense Matrix
    ========================================================================== */
-.light-section {
-  background-color: var(--bg-paper);
-  padding: 84px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
 .ledger-toolbar {
   display: flex;
   align-items: center;
@@ -624,7 +605,8 @@ a {
   color: var(--ink-secondary);
 }
 
-.defense-ledger-wrap {
+.defense-ledger-wrap,
+.sub-url-table-wrap {
   background-color: var(--bg-surface);
   border: 1px solid var(--hairline);
   border-radius: 2px;
@@ -642,14 +624,14 @@ a {
   font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--ink-secondary);
-  background-color: #FAFBFD;
-  padding: 14px 18px;
+  background-color: var(--bg-recessed);
+  padding: 13px 18px;
   border-bottom: 1px solid var(--hairline);
   white-space: nowrap;
 }
 
 .defense-table td {
-  padding: 18px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--hairline);
   vertical-align: top;
   font-size: var(--fs-body);
@@ -661,7 +643,7 @@ a {
 }
 
 .defense-table tbody tr:hover {
-  background-color: #FAFBFD;
+  background-color: var(--bg-paper);
 }
 
 .defense-table tbody tr:last-child td {
@@ -680,7 +662,7 @@ a {
 
 .cell-key {
   font-size: var(--fs-meta);
-  color: var(--cobalt);
+  color: var(--ink-secondary);
   overflow-wrap: anywhere;
 }
 
@@ -709,12 +691,6 @@ a {
 /* ==========================================================================
    Section 5: Step-by-Step Self-Hosting & Deployment Guide
    ========================================================================== */
-.deploy-section {
-  background-color: var(--bg-surface);
-  padding: 84px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
 .deploy-tabs-wrap {
   margin-bottom: 28px;
   overflow-x: auto;
@@ -742,6 +718,11 @@ a {
   align-items: start;
 }
 
+.step-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .step-title {
   margin: 0 0 8px;
   font-size: var(--fs-body);
@@ -751,7 +732,7 @@ a {
 
 .step-title::before {
   content: counter(deploy-step) ". ";
-  color: var(--cobalt);
+  color: var(--ink-primary);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -763,11 +744,12 @@ a {
   color: var(--ink-secondary);
 }
 
+/* Monochrome Recessed Stone Code Block (NO dark navy boxes!) */
 .code-box {
   position: relative;
-  background-color: var(--dark-surface);
-  color: var(--dark-ink);
-  border: 1px solid var(--dark-hairline);
+  background-color: var(--bg-recessed);
+  color: var(--ink-code);
+  border: 1px solid var(--hairline-strong);
   border-radius: 2px;
   padding: 16px 104px 16px 18px;
   overflow-x: auto;
@@ -779,15 +761,14 @@ a {
   font-size: var(--fs-meta);
   line-height: 1.65;
   white-space: pre;
+  color: var(--ink-code);
 }
 
-.copy-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background-color: var(--dark-panel);
-  color: var(--dark-ink);
-  border: 1px solid var(--dark-hairline);
+.copy-btn,
+.copy-inline-btn {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-strong);
   border-radius: 2px;
   padding: 6px 12px;
   font-family: inherit;
@@ -798,14 +779,23 @@ a {
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 
+.copy-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
 .copy-btn:hover,
-.copy-btn:focus-visible {
-  background-color: var(--cobalt);
-  border-color: var(--cobalt);
+.copy-btn:focus-visible,
+.copy-inline-btn:hover,
+.copy-inline-btn:focus-visible {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
   color: #FFFFFF;
 }
 
-.copy-btn[data-copied="true"] {
+.copy-btn[data-copied="true"],
+.copy-inline-btn[data-copied="true"] {
   background-color: var(--ok);
   border-color: var(--ok);
   color: #FFFFFF;
@@ -824,7 +814,7 @@ a {
 .checklist-progress {
   font-size: var(--fs-meta);
   font-weight: 600;
-  color: var(--cobalt);
+  color: var(--ink-primary);
   flex-shrink: 0;
 }
 
@@ -858,7 +848,7 @@ a {
   width: 18px;
   height: 18px;
   margin-top: 3px;
-  accent-color: var(--cobalt);
+  accent-color: var(--ink-primary);
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -885,14 +875,77 @@ a {
 }
 
 /* ==========================================================================
-   Section 6: Security Boundary & Architectural Footer
+   Section 6: Post-Deployment Subscription & Client Import Guide
    ========================================================================== */
-.boundary-section {
-  background-color: var(--bg-paper);
-  padding: 76px 0;
-  border-bottom: 1px solid var(--hairline);
+.sub-block {
+  margin-bottom: 44px;
 }
 
+.sub-block:last-child {
+  margin-bottom: 0;
+}
+
+.sub-url-table td {
+  vertical-align: middle;
+}
+
+.sub-url-code {
+  font-size: var(--fs-meta);
+  color: var(--ink-code);
+  overflow-wrap: anywhere;
+}
+
+.sub-action-cell {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.sub-tabs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.sub-tabs-header .row-title {
+  margin-bottom: 0;
+}
+
+.sub-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 0 28px;
+}
+
+.sub-panel .boundary-columns {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg-surface);
+}
+
+.workflow-item {
+  counter-increment: deploy-step;
+  padding: 24px;
+  border-right: 1px solid var(--hairline);
+}
+
+.workflow-item:last-child {
+  border-right: 0;
+}
+
+/* ==========================================================================
+   Section 7: Security Boundary & Architectural Footer with PV / UV
+   ========================================================================== */
 .boundary-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -901,16 +954,16 @@ a {
 }
 
 .boundary-col {
-  padding: 32px 32px 32px 0;
+  padding: 28px 32px 28px 0;
 }
 
 .boundary-col-right {
-  padding: 32px 0 32px 32px;
+  padding: 28px 0 28px 32px;
   border-left: 1px solid var(--hairline);
 }
 
 .plain-list {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   padding-left: 20px;
   font-size: var(--fs-body);
   color: var(--ink-secondary);
@@ -925,7 +978,7 @@ a {
 }
 
 .site-footer {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-paper);
   padding: 36px 0 44px;
 }
 
@@ -933,10 +986,19 @@ a {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 24px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-top-row {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .footer-brand {
@@ -956,28 +1018,55 @@ a {
   font-size: var(--fs-meta);
   color: var(--ink-secondary);
   padding-left: 10px;
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.footer-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-meta);
+  color: var(--ink-secondary);
+}
+
+.stat-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-label {
+  color: var(--ink-secondary);
+}
+
+.stat-value {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.stat-divider {
+  color: var(--hairline-strong);
 }
 
 .footer-note {
   margin: 0;
   font-size: var(--fs-meta);
   color: var(--ink-secondary);
-  max-width: 62ch;
+  max-width: 72ch;
 }
 
 .footer-link {
   font-size: var(--fs-meta);
-  color: var(--cobalt);
+  color: var(--ink-primary);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 160ms var(--ease-out);
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: border-color 160ms var(--ease-out);
 }
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: var(--cobalt-hover);
-  text-decoration: underline;
+  border-bottom-color: var(--ink-primary);
 }
 
 /* ==========================================================================
@@ -990,8 +1079,19 @@ a {
     gap: 20px;
   }
 
-  .flow-readout {
+  .flow-readout,
+  .workflow-steps {
     grid-template-columns: 1fr;
+  }
+
+  .workflow-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    padding: 20px;
+  }
+
+  .workflow-item:last-child {
+    border-bottom: 0;
   }
 
   .checklist-grid,
@@ -1012,17 +1112,12 @@ a {
 
   .boundary-col,
   .boundary-col-right {
-    padding: 24px 0;
+    padding: 22px 0;
     border-left: 0;
   }
 
   .boundary-col-right {
     border-top: 1px solid var(--hairline);
-  }
-
-  .footer-inner {
-    grid-template-columns: 1fr;
-    align-items: start;
   }
 }
 
@@ -1041,7 +1136,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 14px;
     height: 42px;
     border-top: 1px solid var(--hairline);
     background-color: var(--bg-surface);
@@ -1063,7 +1158,7 @@ a {
   }
 
   .hero-section {
-    padding: 28px 0 44px;
+    padding: 24px 0 40px;
   }
 
   .hero-container,
@@ -1074,11 +1169,11 @@ a {
 
   .hero-editorial {
     text-align: left;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   .hero-title {
-    font-size: clamp(2.1rem, 8.8vw, 2.75rem);
+    font-size: clamp(2.05rem, 8.4vw, 2.7rem);
     line-height: 1.12;
   }
 
@@ -1117,10 +1212,8 @@ a {
     padding: 8px 10px;
   }
 
-  .dark-section,
-  .light-section,
-  .deploy-section,
-  .boundary-section {
+  .surface-section,
+  .paper-section {
     padding: 56px 0;
   }
 
@@ -1155,6 +1248,15 @@ a {
     border-bottom: 0;
   }
 
+  .sub-action-cell {
+    width: 100%;
+    padding-top: 10px !important;
+  }
+
+  .sub-panel {
+    padding: 0 18px;
+  }
+
   .status-cell {
     margin-top: 8px;
   }
@@ -1171,6 +1273,12 @@ a {
   .copy-btn {
     top: 10px;
     right: 10px;
+  }
+
+  .footer-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
 

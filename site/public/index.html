@@ -6,7 +6,7 @@
     <title>cfcat | 自托管个人边缘隧道运行时</title>
     <meta
       name="description"
-      content="开源自托管的 Cloudflare Workers 与 Pages 边缘隧道运行时，集成仅限本地回环的控制工作台、住宅 ProxyIP 两段验真与单人独享防滥用机制。"
+      content="开源自托管的 Cloudflare Workers 与 Pages 边缘隧道运行时，集成仅限本地回环的控制工作台、住宅 ProxyIP 两段验真、单人独享防滥用机制与多客户端订阅导入。"
     />
     <link rel="canonical" href="https://cfcat.hxorz.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 19.5V5.5L8.75 10.25H15.25L20.5 5.5V19.5H3.5Z' stroke='%230F172A' stroke-width='1.75' stroke-linejoin='miter' fill='%23F4F5F7'/%3E%3Crect x='8.25' y='13.25' width='2.25' height='2.25' fill='%230047AB'/%3E%3Crect x='13.5' y='13.25' width='2.25' height='2.25' fill='%230047AB'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 19.5V5.5L8.75 10.25H15.25L20.5 5.5V19.5H3.5Z' stroke='%23111113' stroke-width='1.75' stroke-linejoin='miter' fill='%23FFFFFF'/%3E%3Crect x='8.25' y='13.25' width='2.25' height='2.25' fill='%23111113'/%3E%3Crect x='13.5' y='13.25' width='2.25' height='2.25' fill='%23111113'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -40,8 +40,8 @@
               stroke-width="1.75"
               stroke-linejoin="miter"
             />
-            <rect x="8.25" y="13.25" width="2.25" height="2.25" fill="#0047AB" />
-            <rect x="13.5" y="13.25" width="2.25" height="2.25" fill="#0047AB" />
+            <rect x="8.25" y="13.25" width="2.25" height="2.25" fill="currentColor" />
+            <rect x="13.5" y="13.25" width="2.25" height="2.25" fill="currentColor" />
           </svg>
           <span class="brand-wordmark">cfcat</span>
         </a>
@@ -50,6 +50,7 @@
           <a href="#architecture" class="nav-link" data-i18n="nav.arch">架构原理</a>
           <a href="#anti-abuse" class="nav-link" data-i18n="nav.abuse">防滥用机制</a>
           <a href="#deploy" class="nav-link" data-i18n="nav.deploy">本地部署</a>
+          <a href="#subscribe" class="nav-link" data-i18n="nav.subscribe">订阅导入</a>
           <a href="#security-boundary" class="nav-link" data-i18n="nav.boundary">安全边界</a>
         </nav>
 
@@ -93,6 +94,7 @@
         <a href="#architecture" class="mobile-nav-link" data-i18n="nav.arch">架构原理</a>
         <a href="#anti-abuse" class="mobile-nav-link" data-i18n="nav.abuse">防滥用机制</a>
         <a href="#deploy" class="mobile-nav-link" data-i18n="nav.deploy">本地部署</a>
+        <a href="#subscribe" class="mobile-nav-link" data-i18n="nav.subscribe">订阅导入</a>
         <a href="#security-boundary" class="mobile-nav-link" data-i18n="nav.boundary">安全边界</a>
       </nav>
     </header>
@@ -123,7 +125,7 @@
                   aria-controls="flow-readout"
                   data-i18n="flow.tab.owner"
                 >
-                  Owner Tunnel
+                  Owner Tunnel（个人隧道）
                 </button>
                 <button
                   type="button"
@@ -135,7 +137,7 @@
                   aria-controls="flow-readout"
                   data-i18n="flow.tab.kv"
                 >
-                  Zero-Redeploy KV
+                  Zero-Redeploy KV（热更新）
                 </button>
                 <button
                   type="button"
@@ -147,11 +149,11 @@
                   aria-controls="flow-readout"
                   data-i18n="flow.tab.abuse"
                 >
-                  Blocked Abuse
+                  Blocked Abuse（拦截滥用）
                 </button>
               </div>
               <p class="flow-stage-hint mono-num" id="flow-code-badge">
-                HTTP 101 Switching Protocols
+                HTTP 101 Switching Protocols / 零特征泄漏
               </p>
             </div>
 
@@ -173,10 +175,10 @@
                     markerHeight="6"
                     orient="auto"
                   >
-                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#94A3B8" />
+                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#A1A1AA" />
                   </marker>
                   <marker
-                    id="arrow-cobalt"
+                    id="arrow-ink"
                     viewBox="0 0 10 10"
                     refX="8"
                     refY="5"
@@ -184,7 +186,7 @@
                     markerHeight="6"
                     orient="auto"
                   >
-                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#0047AB" />
+                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#111113" />
                   </marker>
                   <marker
                     id="arrow-ok"
@@ -195,7 +197,7 @@
                     markerHeight="6"
                     orient="auto"
                   >
-                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#0D7A50" />
+                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#15803D" />
                   </marker>
                   <marker
                     id="arrow-err"
@@ -206,14 +208,14 @@
                     markerHeight="6"
                     orient="auto"
                   >
-                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#C81E1E" />
+                    <path d="M0 1.5 L8 5 L0 8.5 Z" fill="#B91C1C" />
                   </marker>
                 </defs>
 
                 <!-- Subtle architectural guide rails -->
-                <line x1="261" y1="14" x2="261" y2="270" stroke="#E2E8F0" stroke-dasharray="3 5" />
-                <line x1="613" y1="14" x2="613" y2="270" stroke="#E2E8F0" stroke-dasharray="3 5" />
-                <line x1="841" y1="14" x2="841" y2="270" stroke="#E2E8F0" stroke-dasharray="3 5" />
+                <line x1="261" y1="14" x2="261" y2="270" stroke="#E4E4E7" stroke-dasharray="3 5" />
+                <line x1="613" y1="14" x2="613" y2="270" stroke="#E4E4E7" stroke-dasharray="3 5" />
+                <line x1="841" y1="14" x2="841" y2="270" stroke="#E4E4E7" stroke-dasharray="3 5" />
 
                 <!-- Base structural connectors -->
                 <path
@@ -225,14 +227,14 @@
                 />
                 <path
                   class="wire wire-owner-mid"
-                  d="M590 68 L634 68"
+                  d="M590 68 L628 68"
                   fill="none"
                   stroke-width="2"
                   marker-end="url(#arrow-idle)"
                 />
                 <path
                   class="wire wire-owner-out"
-                  d="M820 68 L860 68"
+                  d="M824 68 L858 68"
                   fill="none"
                   stroke-width="2"
                   marker-end="url(#arrow-idle)"
@@ -264,7 +266,7 @@
                 />
                 <path
                   class="wire wire-abuse-drop"
-                  d="M590 112 L613 112 L613 182 L860 182"
+                  d="M590 112 L613 112 L613 182 L858 182"
                   fill="none"
                   stroke-width="2"
                   marker-end="url(#arrow-idle)"
@@ -276,21 +278,21 @@
                   d="M240 68 L280 68"
                   fill="none"
                   stroke-width="2.5"
-                  marker-end="url(#arrow-cobalt)"
+                  marker-end="url(#arrow-ink)"
                 />
                 <path
                   class="signal signal-owner"
-                  d="M590 68 L634 68"
+                  d="M590 68 L628 68"
                   fill="none"
                   stroke-width="2.5"
-                  marker-end="url(#arrow-cobalt)"
+                  marker-end="url(#arrow-ink)"
                 />
                 <path
                   class="signal signal-owner"
-                  d="M820 68 L860 68"
+                  d="M824 68 L858 68"
                   fill="none"
                   stroke-width="2.5"
-                  marker-end="url(#arrow-cobalt)"
+                  marker-end="url(#arrow-ink)"
                 />
 
                 <path
@@ -317,7 +319,7 @@
                 />
                 <path
                   class="signal signal-abuse"
-                  d="M590 112 L613 112 L613 182 L860 182"
+                  d="M590 112 L613 112 L613 182 L858 182"
                   fill="none"
                   stroke-width="2.5"
                   marker-end="url(#arrow-err)"
@@ -336,7 +338,7 @@
                   <rect x="16" y="166" width="224" height="96" rx="2" />
                   <text x="30" y="194" class="svg-title" id="svg-local-title">127.0.0.1:8787</text>
                   <text x="30" y="219" class="svg-sub" id="svg-local-line1">仅本地回环控制台</text>
-                  <text x="30" y="243" class="svg-mono" id="svg-local-line2">Host + Sec-Fetch Guard</text>
+                  <text x="30" y="243" class="svg-mono" id="svg-local-line2">Host + Sec-Fetch 守卫</text>
                 </g>
 
                 <!-- Node 2A: Edge Defense Gate Stack -->
@@ -345,13 +347,13 @@
                   <text x="296" y="44" class="svg-title" id="svg-gates-title">边缘三道防御门</text>
                   <line x1="296" y1="56" x2="576" y2="56" class="gate-divider" />
                   <text x="296" y="76" class="svg-mono gate-text" id="svg-gate-1">
-                    1. strict_ws_path [PASS]
+                    1. 随机路径与总闸 [通过]
                   </text>
                   <text x="296" y="98" class="svg-mono gate-text" id="svg-gate-2">
-                    2. UUID + Geo/IP [PASS]
+                    2. UUID 与 IP 封禁 [通过]
                   </text>
                   <text x="296" y="120" class="svg-mono gate-text" id="svg-gate-3">
-                    3. SSRF / SMTP fw [PASS]
+                    3. SSRF 与端口防线 [通过]
                   </text>
                 </g>
 
@@ -360,7 +362,7 @@
                   <rect x="282" y="166" width="308" height="96" rx="2" />
                   <text x="296" y="194" class="svg-title" id="svg-kv-title">Workers KV 配置面</text>
                   <text x="296" y="219" class="svg-mono" id="svg-kv-line1">15s cache + instant purge</text>
-                  <text x="296" y="243" class="svg-sub" id="svg-kv-line2">ProxyIP / kill-switch / sub</text>
+                  <text x="296" y="243" class="svg-sub" id="svg-kv-line2">缓存命中，零额外控制请求</text>
                 </g>
 
                 <!-- Node 3: cfcat Edge Runtime -->
@@ -383,7 +385,7 @@
                 <g class="svg-node node-decoy">
                   <rect x="860" y="148" width="206" height="72" rx="2" />
                   <text x="874" y="176" class="svg-title" id="svg-decoy-title">伪装页 / 403 丢弃</text>
-                  <text x="874" y="202" class="svg-mono" id="svg-decoy-line1">0 sockets / 0 KV</text>
+                  <text x="874" y="202" class="svg-mono" id="svg-decoy-line1">待命（未触发）</text>
                 </g>
               </svg>
             </div>
@@ -392,13 +394,13 @@
               <div class="flow-readout-item">
                 <span class="flow-readout-label" data-i18n="flow.label.path">信号路径</span>
                 <span class="flow-readout-value mono-num" id="flow-trace-path">
-                  Owner Client -> /ws-&lt;hex&gt; -> Defense Gates PASS -> cfcat ESM -> Outbound TCP
+                  个人客户端 -&gt; /ws-&lt;hex&gt; -&gt; 三重防线放行 -&gt; cfcat ESM -&gt; 验证出站 TCP
                 </span>
               </div>
               <div class="flow-readout-item">
                 <span class="flow-readout-label" data-i18n="flow.label.outcome">运行结果</span>
                 <span class="flow-readout-value" id="flow-trace-summary">
-                  随机路径、UUID、国家/IP 策略与目标防火墙全部通过后，边缘实例才建立出站 TCP 连接。
+                  随机路径、独立 UUID、国家/IP 白名单与出站 SSRF 防火墙全部校验通过后，边缘 Isolate 才通过直连、住宅 ProxyIP 池或 SOCKS5/HTTP CONNECT 拨号。
                 </span>
               </div>
             </div>
@@ -406,11 +408,11 @@
         </div>
       </section>
 
-      <section class="dark-section" id="architecture">
+      <section class="surface-section" id="architecture">
         <div class="section-inner">
-          <div class="section-head dark-head">
-            <h2 class="section-title dark-title" data-i18n="arch.title">架构与实现原理</h2>
-            <p class="section-intro dark-intro" data-i18n="arch.intro">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="arch.title">架构与实现原理</h2>
+            <p class="section-intro" data-i18n="arch.intro">
               cfcat 从零采用单一 TypeScript 代码库构建，将边缘代理内核、本地私有控制面与真实链路验真解耦为三个可审计模块。
             </p>
           </div>
@@ -418,50 +420,50 @@
           <div class="blueprint-rows">
             <article class="blueprint-row">
               <div class="blueprint-copy">
-                <h3 class="row-title dark-row-title" data-i18n="arch.r1.title">
+                <h3 class="row-title" data-i18n="arch.r1.title">
                   单源 TypeScript 边缘运行时
                 </h3>
-                <p class="row-body dark-row-body" data-i18n="arch.r1.body">
+                <p class="row-body" data-i18n="arch.r1.body">
                   边缘核心源码全部位于 src/edge/worker.ts，编译为约 50 KB 的独立 ESM 产物 dist/edge/_worker.js，运行期不拉取任何远程脚本。内置 15 秒 Isolate 级 Workers KV 内存缓存并在保存配置时主动失效，同时支持原生 cloudflare:sockets 直连、随机化住宅 ProxyIP 池回退、RFC 1928 SOCKS5（IPv4、域名与 IPv6 ATYP=4）及 HTTP CONNECT 全流量出站链。
                 </p>
               </div>
               <div class="blueprint-spec" aria-label="Edge runtime pipeline">
                 <div class="spec-line">
                   <span class="spec-key">Bundle</span>
-                  <span class="spec-val mono-num">src/edge/worker.ts -> dist/edge/_worker.js (~50 KB ESM)</span>
+                  <span class="spec-val mono-num">src/edge/worker.ts -&gt; dist/edge/_worker.js (~50 KB ESM)</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Config Cache</span>
-                  <span class="spec-val mono-num">Workers KV · 15s in-isolate TTL + instant admin purge</span>
+                  <span class="spec-val mono-num">Workers KV / 15s in-isolate TTL + instant admin purge</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Outbound Engine</span>
-                  <span class="spec-val mono-num">cloudflare:sockets · Direct / ProxyIP Pool / SOCKS5 v4+v6 / HTTP CONNECT</span>
+                  <span class="spec-val mono-num">cloudflare:sockets / Direct / ProxyIP Pool / SOCKS5 v4+v6 / HTTP CONNECT</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">DNS Relay</span>
-                  <span class="spec-val mono-num">UDP:53 over DoH · bounds-checked VLESS &amp; UDP frame parsers</span>
+                  <span class="spec-val mono-num">UDP:53 over DoH / bounds-checked VLESS &amp; UDP frame parsers</span>
                 </div>
               </div>
             </article>
 
             <article class="blueprint-row">
               <div class="blueprint-copy">
-                <h3 class="row-title dark-row-title" data-i18n="arch.r2.title">
+                <h3 class="row-title" data-i18n="arch.r2.title">
                   仅限本地回环的 127.0.0.1:8787 控制面
                 </h3>
-                <p class="row-body dark-row-body" data-i18n="arch.r2.body">
+                <p class="row-body" data-i18n="arch.r2.body">
                   本地工作台服务（src/server/dev.ts）默认强制绑定 127.0.0.1:8787，拒绝非回环监听地址，绝不部署到公网。服务端启用严格的 Host 头校验防御 DNS Rebinding，拦截所有跨站 Sec-Fetch-Site 请求并限制 POST 体积在 256 KB 以内。支持 Wrangler CLI 零令牌直连部署，以及基于最小权限 API Token 的 Cloudflare Pages Direct Upload（采用官方 BLAKE3 资产哈希算法）。
                 </p>
               </div>
               <div class="blueprint-spec" aria-label="Control plane architecture">
                 <div class="spec-line">
                   <span class="spec-key">Bind Policy</span>
-                  <span class="spec-val mono-num">127.0.0.1:8787 only · refuses 0.0.0.0 by default</span>
+                  <span class="spec-val mono-num">127.0.0.1:8787 only / refuses 0.0.0.0 by default</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">HTTP Guards</span>
-                  <span class="spec-val mono-num">Host DNS-rebinding check · Sec-Fetch-Site reject · 256 KB cap</span>
+                  <span class="spec-val mono-num">Host DNS-rebinding check / Sec-Fetch-Site reject / 256 KB cap</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Deploy Modes</span>
@@ -469,36 +471,36 @@
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Secret Hygiene</span>
-                  <span class="spec-val mono-num">Global API Key blocked · zero server-side token persistence</span>
+                  <span class="spec-val mono-num">Global API Key blocked / zero server-side token persistence</span>
                 </div>
               </div>
             </article>
 
             <article class="blueprint-row">
               <div class="blueprint-copy">
-                <h3 class="row-title dark-row-title" data-i18n="arch.r3.title">
+                <h3 class="row-title" data-i18n="arch.r3.title">
                   端到端隧道探针与两段式住宅 ProxyIP 验真
                 </h3>
-                <p class="row-body dark-row-body" data-i18n="arch.r3.body">
+                <p class="row-body" data-i18n="arch.r3.body">
                   诊断模块（src/server/tester.ts）不依赖模拟 Ping，而是真实发起 WebSocket 握手、校验 VLESS UUID 并穿透边缘节点请求 www.gstatic.com/generate_204；当明文 SNI 遭遇干扰时自动切换 cloudflare-ech.com 验证。两段式 ProxyIP 筛选器（src/server/screener.ts）先批量剔除机房 ASN，再向 /cdn-cgi/trace 发起真实 TLS 反代核验并强制要求出口 IP 不等于本机 IP，杜绝伪代理假阳性。
                 </p>
               </div>
               <div class="blueprint-spec" aria-label="Verification architecture">
                 <div class="spec-line">
                   <span class="spec-key">E2E Probe</span>
-                  <span class="spec-val mono-num">WS Upgrade -> VLESS UUID -> gstatic/generate_204 -> ECH fallback</span>
+                  <span class="spec-val mono-num">WS Upgrade -&gt; VLESS UUID -&gt; gstatic/generate_204 -&gt; ECH fallback</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Stage 1 Screen</span>
-                  <span class="spec-val mono-num">ASN &amp; datacenter batch filtering · 128 KB parser cap</span>
+                  <span class="spec-val mono-num">ASN &amp; datacenter batch filtering / 128 KB parser cap</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Stage 2 Trace</span>
-                  <span class="spec-val mono-num">TLS /cdn-cgi/trace · enforces trace_ip !== caller_ip + PTR check</span>
+                  <span class="spec-val mono-num">TLS /cdn-cgi/trace / enforces trace_ip !== caller_ip + PTR check</span>
                 </div>
                 <div class="spec-line">
                   <span class="spec-key">Frame Safety</span>
-                  <span class="spec-val mono-num">64 KB probe recv cap · streaming 256 KB response reader</span>
+                  <span class="spec-val mono-num">64 KB probe recv cap / streaming 256 KB response reader</span>
                 </div>
               </div>
             </article>
@@ -506,7 +508,7 @@
         </div>
       </section>
 
-      <section class="light-section" id="anti-abuse">
+      <section class="paper-section" id="anti-abuse">
         <div class="section-inner">
           <div class="section-head">
             <h2 class="section-title" data-i18n="abuse.title">单人独享与防封号保护</h2>
@@ -574,7 +576,7 @@
                 <tr data-cat="entry">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r1.name">随机严格 WebSocket 路径</div>
-                    <div class="cell-key mono-num">ws_path="/ws-&lt;8hex&gt;" · strict_ws_path=true</div>
+                    <div class="cell-key mono-num">ws_path="/ws-&lt;8hex&gt;" / strict_ws_path=true</div>
                   </td>
                   <td data-i18n="abuse.r1.threat">
                     扫描器向根路径 / 或常见路径盲测代理特征
@@ -588,7 +590,7 @@
                 <tr data-cat="auth">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r2.name">隐藏管理路径与爆破熔断</div>
-                    <div class="cell-key mono-num">admin_path="/ctl-&lt;8hex&gt;" · 5 fails / 10m</div>
+                    <div class="cell-key mono-num">admin_path="/ctl-&lt;8hex&gt;" / 5 fails / 10m</div>
                   </td>
                   <td data-i18n="abuse.r2.threat">
                     对 /admin 发起字典撞库或探测未授权 /health 接口
@@ -602,7 +604,7 @@
                 <tr data-cat="auth">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r3.name">独立可吊销订阅令牌与总闸</div>
-                    <div class="cell-key mono-num">sub_token != uuid · sub_enabled=false</div>
+                    <div class="cell-key mono-num">sub_token != uuid / sub_enabled=false</div>
                   </td>
                   <td data-i18n="abuse.r3.threat">
                     订阅地址被转发后导致核心 VLESS UUID 永久泄漏
@@ -616,7 +618,7 @@
                 <tr data-cat="entry">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r4.name">单 IP 限速与错误 UUID 击穿封禁</div>
-                    <div class="cell-key mono-num">60 WS/min · 5 bad UUID -> 15m IP block</div>
+                    <div class="cell-key mono-num">60 WS/min / 5 bad UUID -&gt; 15m IP block</div>
                   </td>
                   <td data-i18n="abuse.r4.threat">
                     恶意并发握手刷爆 Workers 请求与 KV 读取配额
@@ -630,7 +632,7 @@
                 <tr data-cat="entry">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r5.name">国家与源 IP 白名单策略</div>
-                    <div class="cell-key mono-num">owner_policy.allowed_countries · allowed_ips</div>
+                    <div class="cell-key mono-num">owner_policy.allowed_countries / allowed_ips</div>
                   </td>
                   <td data-i18n="abuse.r5.threat">
                     非本人所在地区或陌生网络段尝试接入边缘节点
@@ -672,7 +674,7 @@
                 <tr data-cat="outbound">
                   <td>
                     <div class="cell-title" data-i18n="abuse.r8.name">本地 127.0.0.1:8787 私有工作台隔离</div>
-                    <div class="cell-key mono-num">loopback-only · Host guard · Sec-Fetch-Site</div>
+                    <div class="cell-key mono-num">loopback-only / Host guard / Sec-Fetch-Site</div>
                   </td>
                   <td data-i18n="abuse.r8.threat">
                     误将控制工作台暴露公网或被恶意网页发起本地 DNS Rebinding 攻击
@@ -689,7 +691,7 @@
         </div>
       </section>
 
-      <section class="deploy-section" id="deploy">
+      <section class="surface-section" id="deploy">
         <div class="section-inner">
           <div class="section-head">
             <h2 class="section-title" data-i18n="deploy.title">从源码部署你自己的实例</h2>
@@ -950,12 +952,207 @@ npm run cli -- hot-update --project my-cfcat-node --kv-id &lt;kv-namespace-id&gt
         </div>
       </section>
 
-      <section class="boundary-section" id="security-boundary">
+      <section class="paper-section" id="subscribe">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="sub.title">部署完成后如何订阅与导入</h2>
+            <p class="section-intro" data-i18n="sub.intro">
+              订阅接口强制使用独立可吊销的 sub_token 而非核心 VLESS UUID，并支持在 127.0.0.1:8787 本地工作台直接离线导出配置文件或扫描 SVG 二维码。
+            </p>
+          </div>
+
+          <div class="sub-block">
+            <h3 class="row-title" data-i18n="sub.urls.title">标准订阅链接格式（使用独立 sub_token）</h3>
+            <div class="sub-url-table-wrap">
+              <table class="defense-table sub-url-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="sub.col.client">适用客户端</th>
+                    <th scope="col" data-i18n="sub.col.endpoint">订阅 URL 模板</th>
+                    <th scope="col" data-i18n="sub.col.copy">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-title" data-i18n="sub.u1.name">通用自动识别（按客户端 UA 返回）</td>
+                    <td class="mono-num sub-url-code" id="sub-url-auto">https://&lt;your-domain&gt;/sub?token=&lt;sub_token&gt;</td>
+                    <td class="sub-action-cell">
+                      <button type="button" class="copy-inline-btn" data-copy-target="sub-url-auto" data-i18n="btn.copy">
+                        复制命令
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="cell-title" data-i18n="sub.u2.name">Clash Meta / Mihomo / FlClash / Stash</td>
+                    <td class="mono-num sub-url-code" id="sub-url-clash">https://&lt;your-domain&gt;/sub?token=&lt;sub_token&gt;&amp;target=clash</td>
+                    <td class="sub-action-cell">
+                      <button type="button" class="copy-inline-btn" data-copy-target="sub-url-clash" data-i18n="btn.copy">
+                        复制命令
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="cell-title" data-i18n="sub.u3.name">sing-box 1.11+ / SFA / SFI</td>
+                    <td class="mono-num sub-url-code" id="sub-url-singbox">https://&lt;your-domain&gt;/sub?token=&lt;sub_token&gt;&amp;target=singbox</td>
+                    <td class="sub-action-cell">
+                      <button type="button" class="copy-inline-btn" data-copy-target="sub-url-singbox" data-i18n="btn.copy">
+                        复制命令
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="cell-title" data-i18n="sub.u4.name">v2rayN / v2rayNG / Shadowrocket（Base64）</td>
+                    <td class="mono-num sub-url-code" id="sub-url-base64">https://&lt;your-domain&gt;/sub?token=&lt;sub_token&gt;&amp;target=base64</td>
+                    <td class="sub-action-cell">
+                      <button type="button" class="copy-inline-btn" data-copy-target="sub-url-base64" data-i18n="btn.copy">
+                        复制命令
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sub-block sub-clients-block">
+            <div class="sub-tabs-header">
+              <h3 class="row-title" data-i18n="sub.import.title">桌面端与移动端导入步骤</h3>
+              <div class="segmented-control" role="tablist" aria-label="Client platform import guide">
+                <button
+                  type="button"
+                  role="tab"
+                  class="segmented-btn"
+                  id="tab-sub-desktop"
+                  data-subtab="desktop"
+                  aria-selected="true"
+                  aria-controls="panel-sub-desktop"
+                  data-i18n="sub.tab.desktop"
+                >
+                  桌面端客户端
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="segmented-btn"
+                  id="tab-sub-mobile"
+                  data-subtab="mobile"
+                  aria-selected="false"
+                  aria-controls="panel-sub-mobile"
+                  data-i18n="sub.tab.mobile"
+                >
+                  移动端客户端
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="sub-panel"
+              id="panel-sub-desktop"
+              role="tabpanel"
+              aria-labelledby="tab-sub-desktop"
+            >
+              <div class="boundary-columns">
+                <div class="boundary-col">
+                  <h4 class="row-title" data-i18n="sub.desk.c1.title">
+                    Clash Verge Rev / FlClash / v2rayN / sing-box（URL 订阅）
+                  </h4>
+                  <ul class="plain-list">
+                    <li data-i18n="sub.desk.c1.i1">
+                      在本地 127.0.0.1:8787 工作台的部署台账中复制带 sub_token 的对应目标链接（不要填入原始 VLESS UUID）。
+                    </li>
+                    <li data-i18n="sub.desk.c1.i2">
+                      Clash 系选择 &amp;target=clash，sing-box 1.11+ 选择 &amp;target=singbox，v2rayN 选择 &amp;target=base64 后直接粘贴导入。
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="boundary-col boundary-col-right">
+                  <h4 class="row-title" data-i18n="sub.desk.c2.title">
+                    完全离线 YAML / JSON 导出（零公网订阅暴露）
+                  </h4>
+                  <ul class="plain-list">
+                    <li data-i18n="sub.desk.c2.i1">
+                      直接在本地 127.0.0.1:8787 的「离线订阅与探针」视图生成 Clash YAML 或 sing-box JSON 并保存到本机磁盘。
+                    </li>
+                    <li data-i18n="sub.desk.c2.i2">
+                      将本地文件直接拖入客户端即可使用，全程无需对外开放 /sub 接口。
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="sub-panel"
+              id="panel-sub-mobile"
+              role="tabpanel"
+              aria-labelledby="tab-sub-mobile"
+              hidden
+            >
+              <div class="boundary-columns">
+                <div class="boundary-col">
+                  <h4 class="row-title" data-i18n="sub.mob.c1.title">
+                    Shadowrocket / Stash / v2rayNG（离线 SVG 二维码直扫）
+                  </h4>
+                  <ul class="plain-list">
+                    <li data-i18n="sub.mob.c1.i1">
+                      在电脑打开 127.0.0.1:8787，工作台在浏览器本地渲染离线 SVG 二维码，不请求任何外部二维码接口。
+                    </li>
+                    <li data-i18n="sub.mob.c1.i2">
+                      使用手机客户端扫码直接写入单条节点或订阅配置，无需在聊天软件中转发敏感链接。
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="boundary-col boundary-col-right">
+                  <h4 class="row-title" data-i18n="sub.mob.c2.title">
+                    SFA / SFI / Stash / Shadowrocket（订阅链接导入）
+                  </h4>
+                  <ul class="plain-list">
+                    <li data-i18n="sub.mob.c2.i1">
+                      Shadowrocket 与 v2rayNG 添加 &amp;target=base64 订阅；Stash 使用 &amp;target=clash；SFA / SFI 使用 &amp;target=singbox。
+                    </li>
+                    <li data-i18n="sub.mob.c2.i2">
+                      也可在移动端浏览器或备忘录点击客户端支持的订阅协议链接完成一键导入。
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-block sub-workflow-block">
+            <h3 class="row-title" data-i18n="sub.wf.title">推荐单人安全导入工作流</h3>
+            <ol class="step-list workflow-steps">
+              <li class="workflow-item">
+                <h4 class="step-title" data-i18n="sub.wf.s1.title">先在 127.0.0.1:8787 执行真实 E2E 测速并写入最快端点</h4>
+                <p class="step-desc" data-i18n="sub.wf.s1.desc">
+                  通过 VLESS+WS+TLS 端到端探针筛选出延迟最低的优选域名与验真住宅 ProxyIP，一键热写入 Workers KV。
+                </p>
+              </li>
+              <li class="workflow-item">
+                <h4 class="step-title" data-i18n="sub.wf.s2.title">使用独立 sub_token 或离线二维码导入所有个人设备</h4>
+                <p class="step-desc" data-i18n="sub.wf.s2.desc">
+                  在自己的电脑与手机客户端完成订阅拉取或离线文件导入，确认连通性与节点列表无误。
+                </p>
+              </li>
+              <li class="workflow-item">
+                <h4 class="step-title" data-i18n="sub.wf.s3.title">立即在 KV 中关闭 sub_enabled=false 锁死 /sub 入口</h4>
+                <p class="step-desc" data-i18n="sub.wf.s3.desc">
+                  已导入客户端的节点继续正常使用不受任何影响；此后即便旧订阅 URL 意外泄漏，/sub 也会直接返回 403 或伪装页。
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-section" id="security-boundary">
         <div class="section-inner">
           <div class="section-head">
             <h2 class="section-title" data-i18n="boundary.title">公开展示与私有控制的严格边界</h2>
             <p class="section-intro" data-i18n="boundary.intro">
-              公开站点 cfcat.hxorz.com 仅托管纯静态开源说明页面，不包含任何代理转发代码、个人凭证或可访问的管理接口。
+              公开站点 cfcat.hxorz.com 仅托管纯静态开源说明页面与匿名访客计数，不包含任何代理转发代码、个人凭证或可访问的管理接口。
             </p>
           </div>
 
@@ -1000,39 +1197,53 @@ npm run cli -- hot-update --project my-cfcat-node --kv-id &lt;kv-namespace-id&gt
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-brand">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
+        <div class="footer-top-row">
+          <div class="footer-brand">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 19.5V5.5L8.75 10.25H15.25L20.5 5.5V19.5H3.5Z"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linejoin="miter"
+              />
+              <rect x="8.25" y="13.25" width="2.25" height="2.25" fill="currentColor" />
+              <rect x="13.5" y="13.25" width="2.25" height="2.25" fill="currentColor" />
+            </svg>
+            <span class="footer-wordmark">cfcat</span>
+            <span class="footer-license" data-i18n="footer.license">MIT Open Source</span>
+          </div>
+
+          <div class="footer-stats" aria-label="Site traffic statistics">
+            <span class="stat-pair">
+              <span class="stat-label" data-i18n="stats.pv">访问量 (PV)</span>
+              <span class="stat-value mono-num" id="stat-pv">--</span>
+            </span>
+            <span class="stat-divider" aria-hidden="true">/</span>
+            <span class="stat-pair">
+              <span class="stat-label" data-i18n="stats.uv">访客量 (UV)</span>
+              <span class="stat-value mono-num" id="stat-uv">--</span>
+            </span>
+          </div>
+
+          <a
+            href="https://github.com/inwpu/cfcat"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link mono-num"
           >
-            <path
-              d="M3.5 19.5V5.5L8.75 10.25H15.25L20.5 5.5V19.5H3.5Z"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linejoin="miter"
-            />
-            <rect x="8.25" y="13.25" width="2.25" height="2.25" fill="#0047AB" />
-            <rect x="13.5" y="13.25" width="2.25" height="2.25" fill="#0047AB" />
-          </svg>
-          <span class="footer-wordmark">cfcat</span>
-          <span class="footer-license" data-i18n="footer.license">MIT Open Source</span>
+            github.com/inwpu/cfcat
+          </a>
         </div>
 
         <p class="footer-note" data-i18n="footer.compliance">
-          仅限个人合法自用与网络技术学习研究。请遵守所在地法律法规及 Cloudflare 服务条款，勿将个人节点公开分享或用于商业分发。
+          仅限个人合法自用与网络技术学习研究。请遵守所在地法律法规及 Cloudflare 服务条款，勿将个人节点公开分享或用于商业分发。访客统计仅对哈希指纹计数，不存储原始 IP 地址。
         </p>
-
-        <a
-          href="https://github.com/inwpu/cfcat"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-link mono-num"
-        >
-          github.com/inwpu/cfcat
-        </a>
       </div>
     </footer>
 

@@ -78,6 +78,51 @@ npm start
    ```
    (Or use `npm run cli -- wrangler-deploy --name cfcat` to automate KV provisioning, secure random defaults, and deployment in one step.)
 
+## Post-Deployment Subscription & Client Import Guide (部署完成后如何订阅与导入客户端)
+
+Once your Worker or Pages deployment is live, subscribe using your independent revocable `sub_token` (decoupled from your VLESS `uuid`):
+
+### Subscription Endpoints
+
+- **Universal Auto-Detect** (matches client User-Agent automatically):
+  `https://<your-domain>/sub?token=<sub_token>`
+- **Clash Meta / Mihomo / FlClash / Stash**:
+  `https://<your-domain>/sub?token=<sub_token>&target=clash`
+- **sing-box 1.11+ / SFA / SFI**:
+  `https://<your-domain>/sub?token=<sub_token>&target=singbox`
+- **v2rayN / v2rayNG / Shadowrocket (Base64)**:
+  `https://<your-domain>/sub?token=<sub_token>&target=base64`
+
+### Importing on Desktop & Mobile
+
+- **Desktop (Clash Verge Rev / FlClash / v2rayN / sing-box)**:
+  1. Paste the matching subscription URL above into your client's remote profile importer, **or**
+  2. Export the generated YAML / JSON / Base64 profile offline directly from your private local Studio (`http://127.0.0.1:8787`, **Probe & Sub** tab) without exposing any subscription link.
+- **Mobile (Shadowrocket / Stash / v2rayNG)**:
+  1. Open your private local Studio (`http://127.0.0.1:8787`) and scan the inline offline SVG QR code in the **Active Instance** ledger, **or**
+  2. Use the one-click deep links (`clash://`, `shadowrocket://`, `v2rayng://`) or paste the URL directly.
+
+### Recommended Owner Security Workflow
+
+1. **Probe & Optimize First**: In `http://127.0.0.1:8787` (**Probe & Sub** tab), run the real end-to-end VLESS+WS+TLS penetration probe (`www.gstatic.com/generate_204`) and write the fastest reachable endpoints directly to Workers KV.
+2. **Import Across Personal Devices**: Import the subscription URL or offline QR/profile into your desktop and mobile clients.
+3. **Lock `/sub` Shut**: In **Live KV** (or via CLI `--sub-enabled false`), set `sub_enabled = false`. Already-imported client profiles continue working normally over WebSocket, while any leaked or probed `/sub` link immediately returns a neutral decoy. If you ever add a new device later, temporarily re-enable `sub_enabled` or rotate `sub_token`.
+
+### Deploying the Public Showcase Site (`site/`)
+
+The static documentation & showcase site under `site/` contains zero proxy logic and can be deployed independently as a Cloudflare Workers Assets site:
+
+1. Copy `wrangler.site.jsonc` to `wrangler.site.local.jsonc` (gitignored so your KV ID is never committed).
+2. Optionally create a KV namespace for privacy-first page views (PV) and unique visitors (UV):
+   ```bash
+   npx wrangler kv namespace create cfcat-site-stats
+   ```
+   Put its ID into `wrangler.site.local.jsonc` under `STATS_KV` (if unbound, `/api/stats` degrades gracefully without failing).
+3. Deploy:
+   ```bash
+   npx wrangler deploy -c wrangler.site.local.jsonc
+   ```
+
 ## CLI Usage
 
 ```bash

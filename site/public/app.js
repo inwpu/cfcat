@@ -7,6 +7,7 @@
       'nav.arch': '架构原理',
       'nav.abuse': '防滥用机制',
       'nav.deploy': '本地部署',
+      'nav.subscribe': '订阅导入',
       'nav.boundary': '安全边界',
       'hero.title': '为个人独享而建的边缘隧道运行时',
       'hero.lead':
@@ -106,9 +107,50 @@
       'deploy.p3.c6.title': '严禁公网暴露 127.0.0.1:8787 本地工作台',
       'deploy.p3.c6.desc':
         '仅在需要使用时于本机运行 npm start，用毕即停；切勿对 8787 端口配置公网反向代理、内网穿透或 0.0.0.0 监听。',
+      'sub.title': '部署完成后如何订阅与导入',
+      'sub.intro':
+        '订阅接口强制使用独立可吊销的 sub_token 而非核心 VLESS UUID，并支持在 127.0.0.1:8787 本地工作台直接离线导出配置文件或扫描 SVG 二维码。',
+      'sub.urls.title': '标准订阅链接格式（使用独立 sub_token）',
+      'sub.col.client': '适用客户端',
+      'sub.col.endpoint': '订阅 URL 模板',
+      'sub.col.copy': '操作',
+      'sub.u1.name': '通用自动识别（按客户端 UA 返回）',
+      'sub.u2.name': 'Clash Meta / Mihomo / FlClash / Stash',
+      'sub.u3.name': 'sing-box 1.11+ / SFA / SFI',
+      'sub.u4.name': 'v2rayN / v2rayNG / Shadowrocket（Base64）',
+      'sub.import.title': '桌面端与移动端导入步骤',
+      'sub.tab.desktop': '桌面端客户端',
+      'sub.tab.mobile': '移动端客户端',
+      'sub.desk.c1.title': 'Clash Verge Rev / FlClash / v2rayN / sing-box（URL 订阅）',
+      'sub.desk.c1.i1':
+        '在本地 127.0.0.1:8787 工作台的部署台账中复制带 sub_token 的对应目标链接（不要填入原始 VLESS UUID）。',
+      'sub.desk.c1.i2':
+        'Clash 系选择 &target=clash，sing-box 1.11+ 选择 &target=singbox，v2rayN 选择 &target=base64 后直接粘贴导入。',
+      'sub.desk.c2.title': '完全离线 YAML / JSON 导出（零公网订阅暴露）',
+      'sub.desk.c2.i1':
+        '直接在本地 127.0.0.1:8787 的「离线订阅与探针」视图生成 Clash YAML 或 sing-box JSON 并保存到本机磁盘。',
+      'sub.desk.c2.i2': '将本地文件直接拖入客户端即可使用，全程无需对外开放 /sub 接口。',
+      'sub.mob.c1.title': 'Shadowrocket / Stash / v2rayNG（离线 SVG 二维码直扫）',
+      'sub.mob.c1.i1':
+        '在电脑打开 127.0.0.1:8787，工作台在浏览器本地渲染离线 SVG 二维码，不请求任何外部二维码接口。',
+      'sub.mob.c1.i2': '使用手机客户端扫码直接写入单条节点或订阅配置，无需在聊天软件中转发敏感链接。',
+      'sub.mob.c2.title': 'SFA / SFI / Stash / Shadowrocket（订阅链接导入）',
+      'sub.mob.c2.i1':
+        'Shadowrocket 与 v2rayNG 添加 &target=base64 订阅；Stash 使用 &target=clash；SFA / SFI 使用 &target=singbox。',
+      'sub.mob.c2.i2': '也可在移动端浏览器或备忘录点击客户端支持的订阅协议链接完成一键导入。',
+      'sub.wf.title': '推荐单人安全导入工作流',
+      'sub.wf.s1.title': '先在 127.0.0.1:8787 执行真实 E2E 测速并写入最快端点',
+      'sub.wf.s1.desc':
+        '通过 VLESS+WS+TLS 端到端探针筛选出延迟最低的优选域名与验真住宅 ProxyIP，一键热写入 Workers KV。',
+      'sub.wf.s2.title': '使用独立 sub_token 或离线二维码导入所有个人设备',
+      'sub.wf.s2.desc':
+        '在自己的电脑与手机客户端完成订阅拉取或离线文件导入，确认连通性与节点列表无误。',
+      'sub.wf.s3.title': '立即在 KV 中关闭 sub_enabled=false 锁死 /sub 入口',
+      'sub.wf.s3.desc':
+        '已导入客户端的节点继续正常使用不受任何影响；此后即便旧订阅 URL 意外泄漏，/sub 也会直接返回 403 或伪装页。',
       'boundary.title': '公开展示与私有控制的严格边界',
       'boundary.intro':
-        '公开站点 cfcat.hxorz.com 仅托管纯静态开源说明页面，不包含任何代理转发代码、个人凭证或可访问的管理接口。',
+        '公开站点 cfcat.hxorz.com 仅托管纯静态开源说明页面与匿名访客计数，不包含任何代理转发代码、个人凭证或可访问的管理接口。',
       'boundary.local.title': '永远留在你本机（127.0.0.1:8787）',
       'boundary.local.i1':
         '本地控制工作台（src/server/dev.ts），强制回环监听且拒绝跨站与 DNS Rebinding 请求。',
@@ -124,9 +166,11 @@
       'boundary.edge.i3':
         '可随时通过 tunnel_enabled 与 sub_enabled 秒级冻结的单人独享入口。',
       'footer.license': 'MIT Open Source',
+      'stats.pv': '访问量 (PV)',
+      'stats.uv': '访客量 (UV)',
       'footer.compliance':
-        '仅限个人合法自用与网络技术学习研究。请遵守所在地法律法规及 Cloudflare 服务条款，勿将个人节点公开分享或用于商业分发。',
-      'btn.copy': '复制命令',
+        '仅限个人合法自用与网络技术学习研究。请遵守所在地法律法规及 Cloudflare 服务条款，勿将个人节点公开分享或用于商业分发。访客统计仅对哈希指纹计数，不存储原始 IP 地址。',
+      'btn.copy': '复制',
       'btn.copied': '已复制',
     },
     en: {
@@ -134,6 +178,7 @@
       'nav.arch': 'Architecture',
       'nav.abuse': 'Anti-abuse',
       'nav.deploy': 'Self-host',
+      'nav.subscribe': 'Subscribe',
       'nav.boundary': 'Boundaries',
       'hero.title': 'Private edge tunnels built for one owner',
       'hero.lead':
@@ -234,9 +279,53 @@
       'deploy.p3.c6.title': 'Keep 127.0.0.1:8787 strictly local',
       'deploy.p3.c6.desc':
         'Run npm start only when administering your node and stop it afterwards; never reverse-proxy or expose port 8787 to the public internet.',
+      'sub.title': 'Subscribe and import nodes after deployment',
+      'sub.intro':
+        'Subscriptions authenticate with an independent revocable sub_token instead of your raw VLESS UUID, and 127.0.0.1:8787 also supports fully offline config exports and local SVG QR codes.',
+      'sub.urls.title': 'Subscription URL templates (revocable sub_token)',
+      'sub.col.client': 'Client family',
+      'sub.col.endpoint': 'Subscription URL template',
+      'sub.col.copy': 'Action',
+      'sub.u1.name': 'Universal auto-detect (matches client User-Agent)',
+      'sub.u2.name': 'Clash Meta / Mihomo / FlClash / Stash',
+      'sub.u3.name': 'sing-box 1.11+ / SFA / SFI',
+      'sub.u4.name': 'v2rayN / v2rayNG / Shadowrocket (Base64)',
+      'sub.import.title': 'Desktop and mobile client import steps',
+      'sub.tab.desktop': 'Desktop clients',
+      'sub.tab.mobile': 'Mobile clients',
+      'sub.desk.c1.title': 'Clash Verge Rev / FlClash / v2rayN / sing-box (URL subscribe)',
+      'sub.desk.c1.i1':
+        'Copy the sub_token URL for your target client from the 127.0.0.1:8787 active ledger (never expose your raw VLESS UUID).',
+      'sub.desk.c1.i2':
+        'Use &target=clash for Clash clients, &target=singbox for sing-box 1.11+, or &target=base64 for v2rayN.',
+      'sub.desk.c2.title': 'Offline YAML / JSON export (zero public /sub exposure)',
+      'sub.desk.c2.i1':
+        'Open the local 127.0.0.1:8787 Probe & Sub view and export Clash YAML or sing-box JSON directly to disk.',
+      'sub.desk.c2.i2':
+        'Import the local file into your desktop client without ever enabling remote /sub downloads.',
+      'sub.mob.c1.title': 'Shadowrocket / Stash / v2rayNG (offline SVG QR scan)',
+      'sub.mob.c1.i1':
+        'Open 127.0.0.1:8787 on your computer; QR codes render locally as offline SVGs with zero third-party QR APIs.',
+      'sub.mob.c1.i2':
+        'Scan the QR code straight from your mobile client so credentials never pass through messaging apps.',
+      'sub.mob.c2.title': 'SFA / SFI / Stash / Shadowrocket (subscription URL or deep link)',
+      'sub.mob.c2.i1':
+        'Add &target=base64 in Shadowrocket or v2rayNG, &target=clash in Stash, or &target=singbox in SFA / SFI.',
+      'sub.mob.c2.i2':
+        'You can also import via your mobile client deep-link handler directly on your device.',
+      'sub.wf.title': 'Recommended owner import workflow',
+      'sub.wf.s1.title': 'Probe E2E latency on 127.0.0.1:8787 and write fastest endpoints to KV',
+      'sub.wf.s1.desc':
+        'Run the real VLESS+WS+TLS probe to verify clean endpoints and residential ProxyIPs, then hot-write them to Workers KV.',
+      'sub.wf.s2.title': 'Import on all personal devices via sub_token or offline QR',
+      'sub.wf.s2.desc':
+        'Pull the subscription or import offline configs across your own desktop and mobile clients and verify connectivity.',
+      'sub.wf.s3.title': 'Lock /sub shut by setting sub_enabled=false in KV',
+      'sub.wf.s3.desc':
+        'Already-imported nodes continue operating normally while any leaked subscription URL immediately returns 403 or decoy.',
       'boundary.title': 'Strict boundary between public showcase and private control',
       'boundary.intro':
-        'This public site (cfcat.hxorz.com) serves pure static documentation only. It contains zero proxy handlers, zero private credentials, and zero live admin endpoints.',
+        'This public site (cfcat.hxorz.com) serves pure static documentation and privacy-first hashed visit counts only. It contains zero proxy handlers, zero private credentials, and zero live admin endpoints.',
       'boundary.local.title': 'Always stays on your machine (127.0.0.1:8787)',
       'boundary.local.i1':
         'The local workbench (src/server/dev.ts), bound to loopback only with Host DNS-rebinding and Sec-Fetch-Site enforcement.',
@@ -252,8 +341,10 @@
       'boundary.edge.i3':
         'An owner-only edge entrypoint you can freeze immediately via tunnel_enabled and sub_enabled.',
       'footer.license': 'MIT Open Source',
+      'stats.pv': 'Page views (PV)',
+      'stats.uv': 'Unique visitors (UV)',
       'footer.compliance':
-        'Intended strictly for lawful personal self-hosting and network engineering research. Comply with local regulations and Cloudflare Terms of Service; never redistribute nodes publicly.',
+        'Intended strictly for lawful personal self-hosting and network engineering research. Comply with local regulations and Cloudflare Terms of Service; never redistribute nodes publicly. Visit counters store salted hashes only and never record raw IP addresses.',
       'btn.copy': 'Copy',
       'btn.copied': 'Copied',
     },
@@ -442,7 +533,9 @@
   const ledgerCount = document.getElementById('ledger-count');
   const deployTabs = Array.from(document.querySelectorAll('[data-deploy]'));
   const deployPanels = Array.from(document.querySelectorAll('.deploy-panel'));
-  const copyButtons = Array.from(document.querySelectorAll('.copy-btn'));
+  const subTabs = Array.from(document.querySelectorAll('[data-subtab]'));
+  const subPanels = Array.from(document.querySelectorAll('.sub-panel'));
+  const copyButtons = Array.from(document.querySelectorAll('.copy-btn, .copy-inline-btn'));
   const checkInputs = Array.from(document.querySelectorAll('.check-input'));
   const checklistProgress = document.getElementById('checklist-progress');
 
@@ -546,6 +639,17 @@
     });
   }
 
+  function selectSubTab(targetKey) {
+    subTabs.forEach((tab) => {
+      const active = tab.getAttribute('data-subtab') === targetKey;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    subPanels.forEach((panel) => {
+      panel.hidden = panel.id !== `panel-sub-${targetKey}`;
+    });
+  }
+
   function updateChecklistProgress() {
     const checked = checkInputs.filter((input) => input.checked).length;
     if (checklistProgress) {
@@ -563,7 +667,7 @@
     const codeEl = targetId ? document.getElementById(targetId) : null;
     if (!codeEl) return;
 
-    const text = codeEl.textContent || '';
+    const text = (codeEl.textContent || '').trim();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -587,6 +691,35 @@
       }, 1600);
     } catch {
       // Ignore clipboard permission errors in restricted contexts
+    }
+  }
+
+  function renderStatsNumbers(pv, uv) {
+    setText('stat-pv', typeof pv === 'number' ? pv.toLocaleString('en-US') : '--');
+    setText('stat-uv', typeof uv === 'number' ? uv.toLocaleString('en-US') : '--');
+  }
+
+  async function initSiteStats() {
+    try {
+      let res = await fetch('/api/stats', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { accept: 'application/json' },
+      });
+      if (!res.ok) {
+        res = await fetch('/api/stats', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: { accept: 'application/json' },
+        });
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok && typeof data.pv === 'number' && typeof data.uv === 'number') {
+        renderStatsNumbers(data.pv, data.uv);
+      }
+    } catch {
+      // Leave graceful fallback '--' when served without Workers API
     }
   }
 
@@ -618,6 +751,13 @@
     });
   });
 
+  subTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-subtab');
+      if (key) selectSubTab(key);
+    });
+  });
+
   copyButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       void copyCommand(btn);
@@ -634,5 +774,7 @@
   applyLanguage('zh');
   applyDefenseFilter('all');
   selectDeployTab('pages');
+  selectSubTab('desktop');
   updateChecklistProgress();
+  void initSiteStats();
 })();
